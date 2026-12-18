@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>678BD | Game Showcase</title><link rel="stylesheet" href="/style.css"></head><body>
+<header class="topbar"><a class="brand" href="/">678<span>BD</span></a><nav><a href="/">Home</a><a href="#games">Games</a><a href="#categories">Categories</a><a href="/admin/login">Admin</a></nav></header>
+<main class="container">
+<section class="hero"><div><p class="eyebrow">FREE-TO-PLAY SHOWCASE</p><h1>Discover your next<br><span>favorite game.</span></h1><p>Explore game demos and entertainment titles in one place.</p><a class="btn" href="#games">Explore Games</a></div><div class="hero-art">🎮</div></section>
+<% if (banners.length) { %><section class="banner-row"><% banners.forEach(b => { %><a class="banner" href="<%= b.link_url || '#' %>"><img src="<%= b.image_url %>" alt="<%= b.title %>"><% if (b.title) { %><strong><%= b.title %></strong><% } %></a><% }) %></section><% } %>
+<section id="categories" class="section-head"><div><p class="eyebrow">BROWSE</p><h2>Categories</h2></div></section>
+<div class="chips"><a class="chip <%= !selectedCategory ? 'chosen' : '' %>" href="/">All Games</a><% categories.forEach(c => { %><a class="chip <%= selectedCategory===c.slug ? 'chosen' : '' %>" href="/category/<%= c.slug %>"><%= c.name %></a><% }) %></div>
+<section id="games"><div class="section-head"><div><p class="eyebrow">GAME LIBRARY</p><h2>Featured Games</h2></div><input id="search" class="search" type="search" placeholder="Search games..."></div>
+<div class="game-grid" id="gameGrid"><% games.forEach(g => { %><article class="game-card" data-search="<%= (g.title+' '+g.provider+' '+(g.category_name||'')).toLowerCase() %>">
+<div class="thumb"><% if (g.thumbnail_url) { %><img src="<%= g.thumbnail_url %>" alt="<%= g.title %>" loading="lazy"><% } else { %><span>🎲</span><% } %></div>
+<div class="game-info"><div><h3><%= g.title %></h3><p><%= g.provider || 'Game' %></p></div><span class="tag"><%= g.category_name || 'Game' %></span></div>
+<% if (g.game_url) { %><a class="play-link" href="<%= g.game_url %>" target="_blank" rel="noopener noreferrer">View Game ↗</a><% } %></article><% }) %>
+<% if (!games.length) { %><p class="empty">No games here yet. Please check back soon.</p><% } %></div></section>
+</main><footer><strong>678BD</strong><p>Free-to-play entertainment showcase. No real-money betting, deposits or withdrawals.</p><small>© <%= new Date().getFullYear() %> 678BD</small></footer>
+<script src="/script.js"></script></body></html>
